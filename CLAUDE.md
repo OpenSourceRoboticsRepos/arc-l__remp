@@ -29,3 +29,10 @@ No build step. Dependencies: Python 3.10, OMPL 1.6.0 with Python bindings (built
 - Build: `docker build --progress=plain -t osrr/arc-l__remp:demo .`
 - Run: `docker run --rm --name osrr_remp osrr/arc-l__remp:demo`
 - CPU only: PyBullet runs in DIRECT mode and no GPU is used.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/arc-l__remp:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/arc-l__remp:demo osrr/arc-l__remp:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
