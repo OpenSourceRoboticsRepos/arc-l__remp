@@ -83,7 +83,8 @@ The qualitative result is reproduced: PMMR is far more reliable than HBFS, and H
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/ICRA/2024/repos/arc-l__remp
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/arc-l__remp.git
+cd arc-l__remp
 docker build --progress=plain -t osrr/arc-l__remp:demo .
 docker run --rm --name osrr_remp osrr/arc-l__remp:demo                       # ~25 min
 docker run --rm --name osrr_remp -e CASES="case_7_1 case_8_1" -e TRIALS=2 osrr/arc-l__remp:demo
