@@ -10,7 +10,7 @@ ros: none
 upstream_docker: prebuilt image (arcldocker/remp:latest, no Dockerfile; works)
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/run_case.py, docker/summarize.py
 base_image: arcldocker/remp@sha256:42f58ecbc413f46dccd62cccfcf9155782789936e0dd92a9f7ecc765bb706285 (Ubuntu 22.04 + miniforge env drag, OMPL 1.6.0, pybullet 3.2.5)
-gpu_required: no
+gpu_required: "no"
 data: bundled (sim_tests/*.txt, 40 cases)
 demo: headless mini-benchmark of PMMR-40 (MCTS) vs HBFS (greedy) on case_4_1, case_5_1, case_6_1 (4/5/6 objects), plan + PyBullet DIRECT execution, upstream benchmark log format and timeouts
 run_command: docker build --progress=plain -t osrr/arc-l__remp:demo . && docker run --rm --name osrr_remp osrr/arc-l__remp:demo
@@ -20,7 +20,7 @@ fixes: wrapper docker/run_case.py makes the hardcoded MCTS budget (MCTS(40,pool)
 image_size: 4.93 GB
 build_minutes: 6 (pull of the 4.85 GB upstream image; the layer on top builds in seconds)
 work_minutes: 115
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
